@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AA - GAME CHANGER ROADMAP | Zero to Hero in 285 Days</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #111827;
+            --card-bg: #1e293b;
+            --neon-blue: #00d4ff;
+            --neon-purple: #b829ff;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 5%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(184, 41, 255, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: slideDown 1s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero .highlight {
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .role-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(184, 41, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .role-card:hover::before {
+            opacity: 1;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            border-color: var(--neon-blue);
+        }
+
+        .role-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .role-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-card p {
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--secondary-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--neon-blue);
+            transform: rotate(90deg);
+        }
+
+        .roadmap-phase {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border-left: 4px solid var(--neon-blue);
+        }
+
+        .roadmap-phase h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .roadmap-phase ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .roadmap-phase li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .roadmap-phase li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -40px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple));
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            flex: 1;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .timeline-content h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+        }
+
+        .feature-card h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Progress Levels */
+        .levels-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .level-badge {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            min-width: 150px;
+            transition: all 0.3s;
+        }
+
+        .level-badge:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-blue);
+        }
+
+        .level-number {
+            font-size: 2rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-name {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8));
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple));
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">AA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#roles">Roles</a></li>
+                <li><a href="#timeline">285 Days Plan</a></li>
+                <li><a href="#why">Why Unique</a></li>
+                <li><a href="#levels">Progress Levels</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>AA – GAME CHANGER ROADMAP</h1>
+            <p class="tagline">
+                <span class="highlight">March 2026 – Zero.</span><br>
+                <span class="highlight">December 2026 – Hero.</span>
+            </p>
+            <p class="subtitle">Transform Your Career in 285 Days | Zero to Hero Journey</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToRoles()">🚀 Start Your Journey</button>
+                <button class="btn btn-secondary" onclick="scrollToRoles()">👨‍💻 Choose Your Role</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section id="roles">
+        <h2 class="section-title">🎯 Choose Your Path</h2>
+        <div class="roles-grid">
+            <div class="role-card" onclick="openModal('dsa')">
+                <div class="role-icon">🧮</div>
+                <h3>DSA Specialist</h3>
+                <p>Master Data Structures & Algorithms for top tech companies</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('software')">
+                <div class="role-icon">💻</div>
+                <h3>Software Engineering</h3>
+                <p>Complete software development lifecycle mastery</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('ai')">
+                <div class="role-icon">🤖</div>
+                <h3>AI Engineer</h3>
+                <p>Build intelligent systems with Machine Learning & AI</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('ml')">
+                <div class="role-icon">🧠</div>
+                <h3>ML Engineer</h3>
+                <p>Deploy production-ready ML models at scale</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('data')">
+                <div class="role-icon">📊</div>
+                <h3>Data Scientist</h3>
+                <p>Extract insights from data using analytics & ML</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('fullstack')">
+                <div class="role-icon">🌐</div>
+                <h3>Full Stack Developer</h3>
+                <p>Build complete web applications from scratch</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('python')">
+                <div class="role-icon">🐍</div>
+                <h3>Python Developer</h3>
+                <p>Master Python for automation, web & data science</p>
+            </div>
+
+            <div class="role-card" onclick="openModal('java')">
+                <div class="role-icon">☕</div>
+                <h3>Java Developer</h3>
+                <p>Enterprise application development with Java</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <h2 class="section-title">📅 285 Days Master Plan</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.2rem;">
+            22 March 2026 → 31 December 2026
+        </p>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-content">
+                    <h3>Phase 1 – Foundation (March – May)</h3>
+                    <p><strong>Duration:</strong> 70 Days</p>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Build strong fundamentals in programming and basic DSA. Learn syntax, logic building, and problem-solving patterns.
+                    </p>
+                    <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
+                        <li>✓ Programming Basics (C++/Java/Python)</li>
+                        <li>✓ Arrays, Strings, Basic Math</li>
+                        <li>✓ Time & Space Complexity</li>
+                        <li>✓ First 50 LeetCode Problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-content">
+                    <h3>Phase 2 – Skill Build (June – August)</h3>
+                    <p><strong>Duration:</strong> 92 Days</p>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Develop core subject knowledge and intermediate DSA. Start building mini-projects and strengthen problem-solving skills.
+                    </p>
+                    <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
+                        <li>✓ Recursion, Linked List, Stack, Queue</li>
+                        <li>✓ DBMS, OS, CN Basics</li>
+                        <li>✓ Git & GitHub Mastery</li>
+                        <li>✓ 100+ LeetCode Problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-content">
+                    <h3>Phase 3 – Advanced + Real Projects (September – October)</h3>
+                    <p><strong>Duration:</strong> 61 Days</p>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Master advanced topics and build internship-level projects. Focus on system design and real-world applications.
+                    </p>
+                    <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
+                        <li>✓ Trees, Graphs, DP, Greedy</li>
+                        <li>✓ System Design Fundamentals</li>
+                        <li>✓ Build 3-5 Major Projects</li>
+                        <li>✓ 200+ LeetCode Problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-content">
+                    <h3>Phase 4 – Placement Mode (November – December)</h3>
+                    <p><strong>Duration:</strong> 62 Days</p>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Polish your skills for interviews. Practice mock interviews, contests, and optimize your resume.
+                    </p>
+                    <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
+                        <li>✓ 300+ Total LeetCode Problems</li>
+                        <li>✓ Mock Interviews Weekly</li>
+                        <li>✓ Codeforces/Contest Practice</li>
+                        <li>✓ Resume + LinkedIn Optimization</li>
+                        <li>✓ Company-Specific Preparation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Unique Section -->
+    <section id="why">
+        <h2 class="section-title">💡 Why This Roadmap is Unique</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>✅ Zero to Structured</h3>
+                <p>Complete roadmap from absolute beginner to job-ready professional. No gaps, no confusion.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📆 Daily Task Based</h3>
+                <p>Day-by-day breakdown with specific tasks. Know exactly what to do each day for 285 days.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🚀 Real Projects Included</h3>
+                <p>Build portfolio-worthy projects at every stage. Not just theory, but practical implementation.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎯 Interview Focused</h3>
+                <p>Every topic aligned with interview requirements at Google, Amazon, Microsoft, and other top companies.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>👥 Community Support</h3>
+                <p>Join a community of learners on the same journey. Share progress, doubts, and achievements.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Accountability System</h3>
+                <p>Track your progress daily. Gamification and progress bars keep you motivated throughout.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Levels -->
+    <section id="levels">
+        <h2 class="section-title">🎮 Your Progress Journey</h2>
+        <div class="levels-container">
+            <div class="level-badge">
+                <div class="level-number">Level 1</div>
+                <div class="level-name">Beginner</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">Days 1-70</p>
+            </div>
+
+            <div class="level-badge">
+                <div class="level-number">Level 2</div>
+                <div class="level-name">Builder</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">Days 71-140</p>
+            </div>
+
+            <div class="level-badge">
+                <div class="level-number">Level 3</div>
+                <div class="level-name">Engineer</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">Days 141-210</p>
+            </div>
+
+            <div class="level-badge">
+                <div class="level-number">Level 4</div>
+                <div class="level-name">Pro</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">Days 211-260</p>
+            </div>
+
+            <div class="level-badge">
+                <div class="level-number">Level 5</div>
+                <div class="level-name">Hero</div>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">Days 261-285</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                🔥 Start Your Journey Today
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;">AA – GAME CHANGER ROADMAP</p>
+        <p>285 Days | Zero to Hero | March 2026 - December 2026</p>
+        <p style="margin-top: 1.5rem; color: var(--neon-blue);">🚀 Your Future Starts Now</p>
+    </footer>
+
+    <!-- Modals for Each Role -->
+    <div id="modal-dsa" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('dsa')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">🧮 DSA Specialist Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Phase 1 (March – April) – 60 Days</h3>
+                <ul>
+                    <li>Basic Programming (C++/Java/Python)</li>
+                    <li>Time & Space Complexity Analysis</li>
+                    <li>Arrays - All Patterns</li>
+                    <li>Strings - Pattern Matching, Manipulation</li>
+                    <li>Basic Math Problems</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Phase 2 (May – June) – 60 Days</h3>
+                <ul>
+                    <li>Recursion & Backtracking</li>
+                    <li>Linked List - Single, Double, Circular</li>
+                    <li>Stack - Implementation & Applications</li>
+                    <li>Queue - Circular, Priority Queue</li>
+                    <li>Hashing - HashMap, HashSet</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Phase 3 (July – August) – 60 Days</h3>
+                <ul>
+                    <li>Trees - Binary Tree, BST</li>
+                    <li>Tree Traversals - Inorder, Preorder, Postorder</li>
+                    <li>Heap - Min Heap, Max Heap, Priority Queue</li>
+                    <li>Trie Data Structure</li>
+                    <li>Advanced Hashing Techniques</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Phase 4 (September – October) – 60 Days</h3>
+                <ul>
+                    <li>Graph Algorithms - BFS, DFS</li>
+                    <li>Shortest Path - Dijkstra, Bellman-Ford</li>
+                    <li>Dynamic Programming - Patterns & Practice</li>
+                    <li>Greedy Algorithms</li>
+                    <li>Bit Manipulation</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Phase 5 (November – December) – 45 Days</h3>
+                <ul>
+                    <li>300+ LeetCode Problems (Medium & Hard)</li>
+                    <li>Mock Interviews - Pramp, Interviewing.io</li>
+                    <li>Contest Practice - Codeforces, CodeChef</li>
+                    <li>Company-Specific Problem Sets</li>
+                    <li>Final Revision & Speed Building</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-software" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('software')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">💻 Software Engineering Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Foundation Tools</h3>
+                <ul>
+                    <li>Git & GitHub - Version Control Mastery</li>
+                    <li>Linux Basics - Command Line, Shell Scripting</li>
+                    <li>Development Environment Setup</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Core Computer Science</h3>
+                <ul>
+                    <li>DBMS - SQL, NoSQL, Database Design</li>
+                    <li>Operating Systems - Process, Threads, Memory</li>
+                    <li>Computer Networks - TCP/IP, HTTP, REST</li>
+                    <li>Data Structures & Algorithms</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>System Design</h3>
+                <ul>
+                    <li>Low Level Design - SOLID, Design Patterns</li>
+                    <li>High Level Design - Scalability, Load Balancing</li>
+                    <li>Microservices Architecture</li>
+                    <li>Database Sharding, Caching Strategies</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Interview Preparation</h3>
+                <ul>
+                    <li>Resume Building - ATS Friendly</li>
+                    <li>LinkedIn Optimization</li>
+                    <li>Behavioral Interview Prep</li>
+                    <li>System Design Interviews</li>
+                    <li>Mock Interviews</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ai" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('ai')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">🤖 AI Engineer Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Python Foundation</h3>
+                <ul>
+                    <li>Python Advanced Concepts</li>
+                    <li>NumPy - Numerical Computing</li>
+                    <li>Pandas - Data Manipulation</li>
+                    <li>Matplotlib & Seaborn - Visualization</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Mathematics for AI</h3>
+                <ul>
+                    <li>Statistics & Probability</li>
+                    <li>Linear Algebra - Vectors, Matrices</li>
+                    <li>Calculus - Derivatives, Gradients</li>
+                    <li>Optimization Techniques</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Machine Learning</h3>
+                <ul>
+                    <li>Supervised Learning - Regression, Classification</li>
+                    <li>Unsupervised Learning - Clustering, PCA</li>
+                    <li>Model Evaluation & Validation</li>
+                    <li>Scikit-learn Library</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Deep Learning</h3>
+                <ul>
+                    <li>Neural Networks - Architecture & Training</li>
+                    <li>CNN - Computer Vision</li>
+                    <li>RNN, LSTM - Sequence Models</li>
+                    <li>Transformers - Attention Mechanism</li>
+                    <li>TensorFlow & PyTorch</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Projects & Deployment</h3>
+                <ul>
+                    <li>Build 5 AI Projects (End-to-End)</li>
+                    <li>Image Classification System</li>
+                    <li>NLP Chatbot</li>
+                    <li>Recommendation System</li>
+                    <li>Model Deployment - Flask, FastAPI</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ml" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('ml')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">🧠 ML Engineer Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>ML Fundamentals</h3>
+                <ul>
+                    <li>Python for ML</li>
+                    <li>NumPy, Pandas, Scikit-learn</li>
+                    <li>Feature Engineering</li>
+                    <li>Model Selection & Tuning</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Advanced ML</h3>
+                <ul>
+                    <li>Ensemble Methods - Random Forest, XGBoost</li>
+                    <li>Deep Learning Basics</li>
+                    <li>Neural Networks with TensorFlow/PyTorch</li>
+                    <li>Hyperparameter Optimization</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>MLOps & Production</h3>
+                <ul>
+                    <li>Model Deployment - Docker, Kubernetes</li>
+                    <li>ML Pipelines - Airflow, Kubeflow</li>
+                    <li>Model Monitoring & Maintenance</li>
+                    <li>CI/CD for ML</li>
+                    <li>Cloud Platforms - AWS, GCP, Azure</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Real-World Projects</h3>
+                <ul>
+                    <li>End-to-End ML Pipeline</li>
+                    <li>Production-Ready Models</li>
+                    <li>A/B Testing & Experimentation</li>
+                    <li>Scalable ML Systems</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-data" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('data')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">📊 Data Scientist Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Data Tools Foundation</h3>
+                <ul>
+                    <li>Excel - Advanced Functions, Pivot Tables</li>
+                    <li>SQL - Queries, Joins, Subqueries</li>
+                    <li>Python - Data Analysis</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Data Processing</h3>
+                <ul>
+                    <li>Data Cleaning - Handling Missing Values</li>
+                    <li>Data Transformation</li>
+                    <li>Exploratory Data Analysis (EDA)</li>
+                    <li>Data Visualization - Matplotlib, Seaborn, Plotly</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Statistics & ML</h3>
+                <ul>
+                    <li>Descriptive Statistics</li>
+                    <li>Inferential Statistics</li>
+                    <li>Hypothesis Testing</li>
+                    <li>Machine Learning Models</li>
+                    <li>Model Evaluation Metrics</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Projects & Kaggle</h3>
+                <ul>
+                    <li>Kaggle Competition Participation</li>
+                    <li>Real Dataset Analysis</li>
+                    <li>Business Intelligence Dashboards</li>
+                    <li>Data Storytelling</li>
+                    <li>Portfolio Building</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-fullstack" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('fullstack')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">🌐 Full Stack Developer Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Frontend Development</h3>
+                <ul>
+                    <li>HTML5 - Semantic HTML, Forms</li>
+                    <li>CSS3 - Flexbox, Grid, Animations</li>
+                    <li>JavaScript - ES6+, DOM Manipulation</li>
+                    <li>React - Components, Hooks, State Management</li>
+                    <li>Tailwind CSS / Bootstrap</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Backend Development</h3>
+                <ul>
+                    <li>Node.js & Express.js OR Django</li>
+                    <li>REST API Design & Development</li>
+                    <li>Authentication - JWT, OAuth</li>
+                    <li>Database - MongoDB / MySQL</li>
+                    <li>API Security & Best Practices</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>DevOps & Deployment</h3>
+                <ul>
+                    <li>Git & GitHub Workflows</li>
+                    <li>Deployment - Vercel, Netlify, Heroku</li>
+                    <li>AWS Basics - S3, EC2, Lambda</li>
+                    <li>Docker Fundamentals</li>
+                    <li>CI/CD Pipelines</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Full Stack Projects</h3>
+                <ul>
+                    <li>E-commerce Website</li>
+                    <li>Social Media Platform</li>
+                    <li>Real-time Chat Application</li>
+                    <li>Task Management System</li>
+                    <li>Portfolio Website</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-python" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('python')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">🐍 Python Developer Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Python Basics</h3>
+                <ul>
+                    <li>Syntax & Data Types</li>
+                    <li>Control Flow & Loops</li>
+                    <li>Functions & Modules</li>
+                    <li>OOP - Classes, Inheritance</li>
+                    <li>Exception Handling</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Advanced Python</h3>
+                <ul>
+                    <li>Decorators & Generators</li>
+                    <li>Context Managers</li>
+                    <li>Multithreading & Multiprocessing</li>
+                    <li>Async/Await - Asyncio</li>
+                    <li>Regular Expressions</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Python for Web</h3>
+                <ul>
+                    <li>Django / Flask Framework</li>
+                    <li>REST API Development</li>
+                    <li>Database Integration</li>
+                    <li>Web Scraping - BeautifulSoup, Selenium</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Python for Automation & Data</h3>
+                <ul>
+                    <li>File Automation Scripts</li>
+                    <li>Data Analysis - Pandas, NumPy</li>
+                    <li>Visualization - Matplotlib</li>
+                    <li>Testing - pytest, unittest</li>
+                    <li>Build Real Automation Tools</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-java" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('java')">&times;</span>
+            <h2 style="color: var(--neon-blue); margin-bottom: 2rem;">☕ Java Developer Roadmap</h2>
+            
+            <div class="roadmap-phase">
+                <h3>Java Fundamentals</h3>
+                <ul>
+                    <li>Java Syntax & Data Types</li>
+                    <li>OOP Concepts - Encapsulation, Inheritance, Polymorphism</li>
+                    <li>Collections Framework - List, Set, Map</li>
+                    <li>Exception Handling</li>
+                    <li>File I/O Operations</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Advanced Java</h3>
+                <ul>
+                    <li>Multithreading & Concurrency</li>
+                    <li>Java Streams & Lambda Expressions</li>
+                    <li>JDBC - Database Connectivity</li>
+                    <li>Design Patterns</li>
+                    <li>JUnit Testing</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Java for Enterprise</h3>
+                <ul>
+                    <li>Spring Framework Basics</li>
+                    <li>Spring Boot - REST APIs</li>
+                    <li>Hibernate - ORM</li>
+                    <li>Microservices Architecture</li>
+                    <li>Maven / Gradle Build Tools</li>
+                </ul>
+            </div>
+
+            <div class="roadmap-phase">
+                <h3>Projects & Deployment</h3>
+                <ul>
+                    <li>E-commerce Backend</li>
+                    <li>Banking Management System</li>
+                    <li>RESTful Web Services</li>
+                    <li>Spring Boot Microservices</li>
+                    <li>Docker & Kubernetes Deployment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToRoles() {
+            document.getElementById('roles').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openModal(role) {
+            document.getElementById('modal-' + role).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(role) {
+            document.getElementById('modal-' + role).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe role cards
+        document.querySelectorAll('.role-card, .feature-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
